@@ -122,7 +122,7 @@ LABEL org.opencontainers.image.title="panel" \
 # 外部运行时（Node / Bun / Python）**不在镜像里**：LLRT 插件开箱即用；
 # 要跑 .py / .sh 脚本，自己基于这个镜像加一层装 python3/bash，
 # 再用 PANEL_RUNTIME_PYTHON / PANEL_RUNTIME_SH 指路径。
-RUN apk add --no-cache ca-certificates tzdata \
+RUN apk add --no-cache ca-certificates tzdata nodejs npm python3 \
  && addgroup -g 1000 panel \
  && adduser -D -u 1000 -G panel -h /panel -s /sbin/nologin panel \
  && mkdir -p /panel/data /panel/data/plugins \
